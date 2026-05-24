@@ -14,7 +14,8 @@ RUN mvn clean package -DskipTests
 # ETAPA 2: Ejecución (Runtime)
 FROM eclipse-temurin:17-jdk-alpine
 WORKDIR /app
-# El asterisco es más flexible ante errores de ruta
-COPY target/*.jar app.jar
+
+# El cambio mágico está en el --from=build:
+COPY --from=build /app/target/*.jar app.jar
 RUN ls -l app.jar
 ENTRYPOINT ["java", "-jar", "app.jar"]
